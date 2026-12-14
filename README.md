@@ -1,0 +1,16 @@
+# Smart Inventory & Order Management System (MERN)
+Features: JWT auth, email verification, password reset, product/category CRUD,
+orders with stock control, order emails, admin dashboard.
+
+## Backend setup
+    cd backend
+    npm install
+    cp .env.example .env   # fill values
+    npm run seed           # creates admin
+    npm run dev            # http://localhost:5000
+
+## API
+- /api/auth: register, verify/:token, login, forgot, reset/:token, me, password
+- /api/categories, /api/products (?q=&category=)
+- /api/orders: place, /mine, all (admin), /:id, /:id/status
+- /api/admin: stats, users
