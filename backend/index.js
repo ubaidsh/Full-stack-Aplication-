@@ -1,5 +1,6 @@
 require('dns').setServers(['8.8.8.8', '1.1.1.1']);
 
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -19,7 +20,7 @@ app.use('/api/auth', require('./authRoutes'));
 app.use('/api', require('./shopRoutes'));
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).json({ message: 'Server error' });
+   res.status(500).json({ message: process.env.VERCEL ? 'Server error' : err.message });
 });
 
 if (require.main === module) app.listen(process.env.PORT || 5000, () => console.log('API running'));

@@ -18,7 +18,7 @@ router.delete('/categories/:id', auth, admin, async (req, res) => {
 
 // Products
 const toCloud = (file) => new Promise((ok, fail) =>
-  cloudinary.uploader.upload_stream({ folder: 'products' },
+ cloudinary.uploader.upload_stream({ folder: 'products', timeout: 120000 },
     (err, r) => (err ? fail(err) : ok(r.secure_url))).end(file.buffer));
 
 router.get('/products', async (req, res) => {

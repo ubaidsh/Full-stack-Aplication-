@@ -14,3 +14,9 @@ orders with stock control, order emails, admin dashboard.
 - /api/categories, /api/products (?q=&category=)
 - /api/orders: place, /mine, all (admin), /:id, /:id/status
 - /api/admin: stats, users
+
+## Frontend setup
+    cd frontend
+    npm install
+    cp .env.example .env   # VITE_API_URL=http://localhost:5000/api
+    npm run dev            # http://localhost:5173
