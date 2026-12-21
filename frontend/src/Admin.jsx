@@ -22,7 +22,9 @@ export function AdminProducts() {
   const [edit, setEdit] = useState(null); const [msg, setMsg] = useState('');
   const save = async (e) => {
     e.preventDefault(); const f = new FormData(e.target);
+    const url = f.get('imageUrl'); f.delete('imageUrl');
     for (const [k, v] of [...f.entries()]) if (v === '' || (v instanceof File && !v.size)) f.delete(k);
+    if (!f.has('image') && url) f.append('image', url);
     try { edit._id ? await api.put('/products/' + edit._id, f) : await api.post('/products', f); setEdit(null); setMsg(''); reload(); }
     catch (x) { setMsg(errMsg(x)); }
   };
@@ -41,7 +43,7 @@ export function AdminProducts() {
       <select name="category" defaultValue={edit.category?._id || ''}><option value="">No category</option>
         {(cats || []).map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}</select>
       <input name="image" type="file" accept="image/*" />
-      <input name="image" type="url" placeholder="Or paste an image link" />
+      <input name="imageUrl" type="url" placeholder="Or paste an image link (https://...jpg)" />
       <div><button className="btn">Save product</button> <button type="button" className="link" onClick={() => setEdit(null)}>Cancel</button></div>
       {msg && <p className="err">{msg}</p>}</form>}
     <Wait d={list}>{list && <div className="scroll"><table><thead><tr><th /><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th /></tr></thead><tbody>
