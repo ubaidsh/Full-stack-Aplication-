@@ -1,6 +1,14 @@
-# Smart Inventory & Order Management System (MERN)
-Features: JWT auth, email verification, password reset, product/category CRUD,
-orders with stock control, order emails, admin dashboard.
+# Smart Inventory & Order Management System
+
+Live: https://full-stack-aplication-253q.vercel.app
+
+Repo: https://github.com/ubaidsh/Full-stack-Aplication-
+
+Features: user signup with email verification, login (JWT), forgot/reset password, product and category CRUD, image upload, cart, orders with email notifications, admin dashboard, order status and user management.
+
+Stack: MongoDB, Express, React, Node, Nodemailer, Cloudinary, Vercel.
+
+---
 
 ## Backend setup
     cd backend
