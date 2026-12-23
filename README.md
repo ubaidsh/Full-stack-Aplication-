@@ -1,6 +1,6 @@
 # Smart Inventory & Order Management System
 
-Live: https://full-stack-aplication-253q.vercel.app
+Live: https://stockroom-ubaid.vercel.app
 
 Repo: https://github.com/ubaidsh/Full-stack-Aplication-
 
